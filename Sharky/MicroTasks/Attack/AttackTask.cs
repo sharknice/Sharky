@@ -5,7 +5,6 @@
         IMicroController MicroController;
         TargetingData TargetingData;
         ActiveUnitData ActiveUnitData;
-        DefenseService DefenseService;
         MacroData MacroData;
         AttackData AttackData;
         TargetingService TargetingService;
@@ -15,14 +14,11 @@
 
         ArmySplitter ArmySplitter;
 
-        float lastFrameTime;
-
         public AttackTask(IMicroController microController, TargetingData targetingData, ActiveUnitData activeUnitData, DefenseService defenseService, MacroData macroData, AttackData attackData, TargetingService targetingService, MicroTaskData microTaskData, SharkyUnitData sharkyUnitData, ArmySplitter armySplitter, EnemyCleanupService enemyCleanupService, float priority)
         {
             MicroController = microController;
             TargetingData = targetingData;
             ActiveUnitData = activeUnitData;
-            DefenseService = defenseService;
             MacroData = macroData;
             AttackData = attackData;
             TargetingService = targetingService;
@@ -34,7 +30,6 @@
 
             UnitCommanders = new List<UnitCommander>();
 
-            lastFrameTime = 0;
             Enabled = true;
         }
 
@@ -58,9 +53,6 @@
         public override IEnumerable<SC2APIProtocol.Action> PerformActions(int frame)
         {
             var actions = new List<SC2APIProtocol.Action>();
-
-            var stopwatch = new Stopwatch();
-            stopwatch.Start();
 
             var hiddenBase = TargetingData.HiddenEnemyBase;
             AttackData.ArmyPoint = TargetingService.GetArmyPoint(UnitCommanders);
@@ -94,8 +86,6 @@
                 if (closerEnemies.Any())
                 {
                     actions = ArmySplitter.SplitArmy(frame, closerEnemies, TargetingData.AttackPoint, UnitCommanders, false);
-                    stopwatch.Stop();
-                    lastFrameTime = stopwatch.ElapsedMilliseconds;
                     RemoveTemporaryUnits();
                     return actions;
                 }
@@ -120,8 +110,6 @@
             if (AttackData.Attacking)
             {
                 actions = MicroController.Attack(UnitCommanders, TargetingData.AttackPoint, TargetingData.ForwardDefensePoint, AttackData.ArmyPoint, frame);
-                stopwatch.Stop();
-                lastFrameTime = stopwatch.ElapsedMilliseconds;
                 RemoveTemporaryUnits();
                 return actions;
             }
@@ -137,8 +125,6 @@
                     actions = MicroController.Retreat(UnitCommanders, TargetingData.ForwardDefensePoint, AttackData.ArmyPoint, frame);
                 }
 
-                stopwatch.Stop();
-                lastFrameTime = stopwatch.ElapsedMilliseconds;
                 RemoveTemporaryUnits();
                 return actions;
             }
