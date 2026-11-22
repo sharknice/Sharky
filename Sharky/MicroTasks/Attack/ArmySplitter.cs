@@ -149,5 +149,19 @@
                 }
             }
         }
+
+        public List<UnitCommander> GetUnassignedCommanders(
+            IEnumerable<UnitCommander> unitCommanders)
+        {
+            var assignedTags = ArmySplits
+                .SelectMany(s => s.SelfGroup)
+                .Select(c => c.UnitCalculation.Unit.Tag)
+                .ToHashSet();
+
+            return unitCommanders
+                .Where(c => !assignedTags.Contains(
+                    c.UnitCalculation.Unit.Tag))
+                .ToList();
+        }
     }
 }
