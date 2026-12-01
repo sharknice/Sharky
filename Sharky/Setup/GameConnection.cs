@@ -8,10 +8,14 @@
         string starcraftExe;
         string starcraftDir;
 
-        public void StartSC2Instance(int port)
+        public void StartSC2Instance(int port, string dataVersion = null)
         {
             var processStartInfo = new ProcessStartInfo(starcraftExe);
             processStartInfo.Arguments = String.Format("-listen {0} -port {1} -displayMode 0", address, port);
+            if (!String.IsNullOrEmpty(dataVersion))
+            {
+                processStartInfo.Arguments += " -dataVersion " + dataVersion;
+            }
             processStartInfo.WorkingDirectory = FilePath.Combine(starcraftDir, "Support64");
             Process.Start(processStartInfo);
         }
@@ -319,8 +323,8 @@
         public async Task RunLastLinuxVersionSinglePlayer(ISharkyBot bot, string map, Race myRace, Race opponentRace, Difficulty opponentDifficulty, AIBuild aIBuild, int randomSeed = -1, string opponentID = "test", bool realTime = false, string botName = "bot")
         {
             readSettings();
-            starcraftExe = Regex.Replace(starcraftExe, @"Base\d+", "Base76052");
-            StartSC2Instance(5678);
+            starcraftExe = Regex.Replace(starcraftExe, @"Base\d+", "Base75689");
+            StartSC2Instance(5678, "B89B5D6FA7CBF6452E721311BFBC6CB2");
             await Connect(5678);
             await CreateGame(map, opponentRace, opponentDifficulty, aIBuild, randomSeed, realTime);
             var playerId = await JoinGame(myRace);
