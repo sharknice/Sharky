@@ -88,16 +88,10 @@
                     actions = ArmySplitter.SplitArmy(frame, closerEnemies, TargetingData.AttackPoint, UnitCommanders, false);
                     if (!AttackData.Attacking)
                     {
-                        var unassignedCommanders =
-                            ArmySplitter.GetUnassignedCommanders(UnitCommanders);
+                        var unassignedCommanders = ArmySplitter.GetUnassignedCommanders(UnitCommanders);
                         if (unassignedCommanders.Count != 0)
                         {
-                            var retreatActions = MicroController.Retreat(
-                                unassignedCommanders,
-                                TargetingData.ForwardDefensePoint,
-                                AttackData.ArmyPoint,
-                                frame
-                            );
+                            var retreatActions = MicroController.Retreat(unassignedCommanders, TargetingData.ForwardDefensePoint, AttackData.ArmyPoint, frame);
                             actions.AddRange(retreatActions);
                         }
                     }
