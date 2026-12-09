@@ -502,7 +502,7 @@
             {
                 return action;
             }
-            if (commander.UnitCalculation.NearbyEnemies.Any())
+            if (commander.UnitCalculation.NearbyEnemies.Any(e => e.FrameLastSeen >= frame - 5))
             {
                 if (Retreat(commander, defensivePoint, defensivePoint, frame, out action)) { return action; }
             }

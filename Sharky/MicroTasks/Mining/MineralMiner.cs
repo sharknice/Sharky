@@ -30,7 +30,7 @@
                     foreach (var worker in miningInfo.Workers.Where(w => w.UnitRole == UnitRole.Minerals))
                     {
                         var workerVector = worker.UnitCalculation.Position;
-                        if (worker.UnitCalculation.Unit.BuffIds.Any(b => SharkyUnitData.CarryingResourceBuffs.Contains((Buffs)b)))
+                        if (worker.UnitCalculation.Unit.BuffIds.Any(b => SharkyUnitData.CarryingResourceBuffs.Contains((Buffs)b)) && !worker.UnitCalculation.Loaded)
                         {
                             actions.AddRange(ReturnMinerals(frame, baseVector, miningInfo, worker, workerVector, selfBase.ResourceCenter.Tag));
                         }
